@@ -1,0 +1,10 @@
+^C:\CODEFIELD\COMPUTER_GRAPHICS\PROJECT\CG-MAIN\BUILD\CMAKEFILES\C1866C7962A7C8948F413D5FE1AEBB6E\GENERATE.STAMP.RULE
+setlocal
+"C:\Program Files\CMake\bin\cmake.exe" -SC:/Codefield/Computer_graphics/project/CG-main -BC:/Codefield/Computer_graphics/project/CG-main/build --check-stamp-list CMakeFiles/generate.stamp.list --vs-solution-file C:/Codefield/Computer_graphics/project/CG-main/build/3DGSViewer.sln
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd
