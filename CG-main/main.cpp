@@ -76,14 +76,14 @@ void ProcessInput(GLFWwindow* window, float deltaTime) {
     }
     
     // 计算相机方向向量
-    float yawRad = camera.yaw * M_PI / 180.0f;
-    float pitchRad = camera.pitch * M_PI / 180.0f;
+    float yawRad = camera.yaw * static_cast<float>(M_PI) / 180.0f;
+    float pitchRad = camera.pitch * static_cast<float>(M_PI) / 180.0f;
     float frontX = cos(yawRad) * cos(pitchRad);
     float frontY = sin(pitchRad);
     float frontZ = sin(yawRad) * cos(pitchRad);
     
-    float rightX = cos(yawRad - M_PI / 2.0f);
-    float rightZ = sin(yawRad - M_PI / 2.0f);
+    float rightX = cos(yawRad - static_cast<float>(M_PI) / 2.0f);
+    float rightZ = sin(yawRad - static_cast<float>(M_PI) / 2.0f);
     
     float moveSpeed = camera.speed * deltaTime;
     
@@ -229,7 +229,7 @@ void CalculateViewMatrix(float* viewMatrix) {
 
 void CalculateProjMatrix(float* projMatrix, int width, int height) {
     float aspect = (float)width / (float)height;
-    float fovRad = camera.fov * M_PI / 180.0f;
+    float fovRad = camera.fov * static_cast<float>(M_PI) / 180.0f;
     float tanHalfFov = tan(fovRad / 2.0f);
     
     float zRange = camera.farPlane - camera.nearPlane;
@@ -461,8 +461,6 @@ int main(int argc, char** argv) {
                         if (PLYLoader::GetResult(newSplats)) {
                             splats = newSplats;
                             
-                            // 检查渲染器加载是否成功
-                            size_t beforeCount = renderer.GetSplatCount();
                             renderer.LoadSplats(splats);
                             size_t afterCount = renderer.GetSplatCount();
                             

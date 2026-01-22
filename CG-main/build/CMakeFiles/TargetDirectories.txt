@@ -1,3 +1,3 @@
-C:/Codefield/Computer_graphics/project/CG-main/build/CMakeFiles/3DGSViewer.dir
-C:/Codefield/Computer_graphics/project/CG-main/build/CMakeFiles/ALL_BUILD.dir
-C:/Codefield/Computer_graphics/project/CG-main/build/CMakeFiles/ZERO_CHECK.dir
+C:/Codefield/Computer_graphics/project/CG-main/CG-main/build/CMakeFiles/3DGSViewer.dir
+C:/Codefield/Computer_graphics/project/CG-main/CG-main/build/CMakeFiles/ALL_BUILD.dir
+C:/Codefield/Computer_graphics/project/CG-main/CG-main/build/CMakeFiles/ZERO_CHECK.dir

@@ -143,15 +143,15 @@ bool PLYLoader::LoadPLY(const std::string& filepath, std::vector<GaussianSplat>&
         std::cout << "Converting 3DGS data (SH->RGB, logit->opacity, log->scale)..." << std::endl;
         
         size_t n = splats.size();
-        const size_t numThreads = std::thread::hardware_concurrency();
-        const size_t chunkSize = (n + numThreads - 1) / numThreads;
+        const size_t convertThreads = std::thread::hardware_concurrency();
+        const size_t convertChunkSize = (n + convertThreads - 1) / convertThreads;
         
         std::vector<std::thread> threads;
-        threads.reserve(numThreads);
+        threads.reserve(convertThreads);
         
-        for (size_t t = 0; t < numThreads; ++t) {
-            size_t start = t * chunkSize;
-            size_t end = std::min(start + chunkSize, n);
+        for (size_t t = 0; t < convertThreads; ++t) {
+            size_t start = t * convertChunkSize;
+            size_t end = std::min(start + convertChunkSize, n);
             if (start >= n) break;
             
             threads.emplace_back([&splats, start, end]() {
@@ -270,8 +270,6 @@ bool PLYLoader::StartAsyncLoad(const std::string& filepath) {
         std::cerr << "Unknown error starting loading thread" << std::endl;
         return false;
     }
-    
-    return true;
 }
 
 bool PLYLoader::IsLoading() {
@@ -419,8 +417,6 @@ void PLYLoader::AsyncLoadMain(const std::string& filepath) {
             return;
         }
         
-        // 获取文件大小
-        size_t fileSize = static_cast<size_t>(file.tellg());
         file.seekg(0);
         
         {
@@ -598,21 +594,21 @@ void PLYLoader::AsyncLoadMain(const std::string& filepath) {
             }
             
             size_t n = s_loadedSplats.size();
-            const size_t numThreads = std::thread::hardware_concurrency();
-            const size_t chunkSize = (n + numThreads - 1) / numThreads;
+            const size_t convertThreads2 = std::thread::hardware_concurrency();
+            const size_t convertChunkSize2 = (n + convertThreads2 - 1) / convertThreads2;
             
             std::vector<std::thread> threads;
-            threads.reserve(numThreads);
+            threads.reserve(convertThreads2);
             std::atomic<size_t> processedCount(0);
             
-            for (size_t t = 0; t < numThreads; ++t) {
-                size_t start = t * chunkSize;
-                size_t end = std::min(start + chunkSize, n);
+            for (size_t t = 0; t < convertThreads2; ++t) {
+                size_t start = t * convertChunkSize2;
+                size_t end = std::min(start + convertChunkSize2, n);
                 if (start >= n) break;
                 
-                threads.emplace_back([&s_loadedSplats, start, end, &processedCount, n]() {
+                threads.emplace_back([start, end, &processedCount, n]() {
                     for (size_t i = start; i < end; ++i) {
-                        auto& splat = s_loadedSplats[i];
+                        auto& splat = PLYLoader::s_loadedSplats[i];
                         splat.r = std::max(0.0f, std::min(1.0f, 0.5f + SH_C0 * splat.r));
                         splat.g = std::max(0.0f, std::min(1.0f, 0.5f + SH_C0 * splat.g));
                         splat.b = std::max(0.0f, std::min(1.0f, 0.5f + SH_C0 * splat.b));

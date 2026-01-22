@@ -1,7 +1,7 @@
 {
 	"InstallScripts" : 
 	[
-		"C:/Codefield/Computer_graphics/project/CG-main/build/cmake_install.cmake"
+		"C:/Codefield/Computer_graphics/project/CG-main/CG-main/build/cmake_install.cmake"
 	],
 	"Parallel" : false
 }

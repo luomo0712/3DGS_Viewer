@@ -1,9 +1,9 @@
 # CMake generation dependency list for this directory.
-C:/Codefield/Computer_graphics/project/CG-main/CMakeLists.txt
-C:/Codefield/Computer_graphics/project/CG-main/build/CMakeFiles/4.0.3/CMakeCCompiler.cmake
-C:/Codefield/Computer_graphics/project/CG-main/build/CMakeFiles/4.0.3/CMakeCXXCompiler.cmake
-C:/Codefield/Computer_graphics/project/CG-main/build/CMakeFiles/4.0.3/CMakeRCCompiler.cmake
-C:/Codefield/Computer_graphics/project/CG-main/build/CMakeFiles/4.0.3/CMakeSystem.cmake
+C:/Codefield/Computer_graphics/project/CG-main/CG-main/CMakeLists.txt
+C:/Codefield/Computer_graphics/project/CG-main/CG-main/build/CMakeFiles/4.0.3/CMakeCCompiler.cmake
+C:/Codefield/Computer_graphics/project/CG-main/CG-main/build/CMakeFiles/4.0.3/CMakeCXXCompiler.cmake
+C:/Codefield/Computer_graphics/project/CG-main/CG-main/build/CMakeFiles/4.0.3/CMakeRCCompiler.cmake
+C:/Codefield/Computer_graphics/project/CG-main/CG-main/build/CMakeFiles/4.0.3/CMakeSystem.cmake
 C:/Program Files/CMake/share/cmake-4.0/Modules/CMakeCCompiler.cmake.in
 C:/Program Files/CMake/share/cmake-4.0/Modules/CMakeCCompilerABI.c
 C:/Program Files/CMake/share/cmake-4.0/Modules/CMakeCInformation.cmake
